@@ -1,13 +1,11 @@
 name: Stock prices
 
 on:
-  schedule:
-    # 時刻はUTC。平日 JST 16:30
-    - cron: "30 7 * * 1-5"
   push:
-    # watchlist.txt に銘柄が追加されたら、すぐ取得する
+    # 配信ボックスの「分析」ボタンから watchlist.txt / request.txt が書き換えられたら、すぐ取得する
+    # （定時の取得はしない）
     branches: [main]
-    paths: [watchlist.txt]
+    paths: [watchlist.txt, request.txt]
   workflow_dispatch:
     inputs:
       codes:
