@@ -7,6 +7,10 @@ import yfinance as yf
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data", "prices")
 KEEP = 1500  # 保存する本数（日足・1時間足とも）
+# 証券コードでない銘柄（配信ボックスでの呼び名 → Yahoo Finance のティッカー）
+ALIAS = {
+    "NIYF": "NIY=F",  # CME 日経225先物（円建て）。大阪取引所の先物は Yahoo Finance に無いため代用
+}
 
 
 def load_codes():
@@ -52,7 +56,7 @@ def main():
     idx_path = os.path.join(OUT, "index.json")
     index = json.load(open(idx_path, encoding="utf-8")) if os.path.exists(idx_path) else {}
     for code in load_codes():
-        t = code + ".T"
+        t = ALIAS.get(code, code + ".T")
         try:
             src = "yahoo"
             d = to_rows(yf.download(t, period="10y", interval="1d", auto_adjust=False, progress=False, threads=False), False)
